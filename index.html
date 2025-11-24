@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GCSE Maths (Eduqas) – Foundation F-codes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f7;
+      color: #111827;
+    }
+    body {
+      margin: 0;
+      padding: 2rem;
+    }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.25rem;
+    }
+    .section-intro {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      background: white;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    }
+    th, td {
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    th {
+      background: #111827;
+      color: white;
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>GCSE Maths (Eduqas) – Foundation F-codes</h1>
+      <p class="section-intro">
+        Foundation-tier content grouped by topic area and F-code.
+      </p>
+    </header>
+
+    <section id="number">
+      <h2>Number</h2>
+      <div id="number-table"></div>
+    </section>
+
+    <section id="algebra">
+      <h2>Algebra</h2>
+      <div id="algebra-table"></div>
+    </section>
+
+    <section id="ratio">
+      <h2>Ratio, Proportion &amp; Rates of Change</h2>
+      <div id="ratio-table"></div>
+    </section>
+
+    <section id="geometry">
+      <h2>Geometry &amp; Measures (including Vectors)</h2>
+      <div id="geometry-table"></div>
+    </section>
+
+    <section id="probability">
+      <h2>Probability</h2>
+      <div id="probability-table"></div>
+    </section>
+
+    <section id="statistics">
+      <h2>Statistics</h2>
+      <div id="statistics-table"></div>
+    </section>
+  </main>
+
+  <script>
+const topics = {
+  number: [
+    { code: "FN1", desc: `order positive and negative integers, decimals and fractions;  
+use the symbols =, ≠, <, >, ≤, ≥` },
+    { code: "FN2", desc: `apply the four operations, including formal written methods, to integers, decimals 
+and simple fractions (proper and improper), and mixed numbers – all both positive 
+and negative;  
+understand and use place value (e.g. when working with very large or very small 
+numbers, and when calculating with decimals)` },
+    { code: "FN3", desc: `recognise and use relationships between operations, including inverse operations 
+(e.g. cancellation to simplify calculations and expressions;  
+use conventional notation for priority of operations, including brackets, powers, 
+roots and reciprocals)` },
+    { code: "FN4", desc: `use the concepts and vocabulary of prime numbers, factors (divisors), multiples, 
+common factors, common multiples, highest common factor, lowest common 
+multiple, prime factorisation, including using product notation and the unique 
+factorisation theorem` },
+    { code: "FN5", desc: `apply systematic listing strategies` },
+    { code: "FN6", desc: `use positive integer powers and associated real roots (square, cube and higher), 
+recognise powers of 2, 3, 4, 5` },
+    { code: "FN7", desc: `calculate with roots, and with integer indices` },
+    { code: "FN8", desc: `calculate exactly with fractions and multiples of π` },
+    { code: "FN9", desc: `calculate with and interpret standard form A × 10n, where 1 ≤ A < 10 and n is an 
+integer` },
+    { code: "FN10", desc: `work interchangeably with terminating decimals and their corresponding fractions 
+(such as 3∙5 and 7 2 or 0∙375 and 3 8 )` },
+    { code: "FN11", desc: `identify and work with fractions and percentages in real contexts 
+(such as 15% of 60, or 3 4 of 7 8, or 60% of £360, etc)` },
+    { code: "FN12", desc: `define percentage as “number of parts per hundred”;  
+interpret percentages and percentage changes as a fraction or a decimal, and 
+interpret these multiplicatively;  
+express one quantity as a percentage of another;  
+compare two quantities using percentages;  
+work with percentages greater than 100%` },
+    { code: "FN13", desc: `use standard units of mass, length, time, money and other measures (including 
+standard compound measures) using decimal quantities where appropriate` },
+    { code: "FN14", desc: `estimate answers;  
+check calculations using approximation and estimation, including answers 
+obtained using technology` },
+    { code: "FN15", desc: `round numbers and measures to an appropriate degree of accuracy (e.g. to a 
+specified number of decimal places or significant figures);  
+use inequality notation to specify simple error intervals due to truncation or 
+rounding` },
+    { code: "FN16", desc: `apply and interpret limits of accuracy` },
+  ],
+  algebra: [
+    { code: "FA1", desc: `use and interpret algebraic notation, including:  
+ab in place of a × b;  
+3y in place of y + y + y and 3 × y;  
+a2 in place of a × a, a3 in place of a × a × a, a2b in place of a × a × b;  
+a 1 in place of ; a
+ a b in place of ; coefficients written as fractions rather than as decimals;  
+brackets` },
+    { code: "FA2", desc: `simplify and manipulate algebraic expressions (including those involving surds (at 
+higher tier) and algebraic fractions), by:  
+collecting like terms;  
+multiplying a single term over a bracket;  
+taking out common factors;  
+expanding products of two or more binomials;  
+using the laws of indices for rational exponents` },
+    { code: "FA3", desc: `argue mathematically to show algebraic expressions are equivalent, and use algebra 
+to support and construct arguments and proofs` },
+    { code: "FA4", desc: `where appropriate, interpret simple expressions as functions with inputs and 
+outputs` },
+    { code: "FA5", desc: `substitute numerical values into formulae and expressions, including scientific 
+formulae` },
+    { code: "FA6", desc: `understand and use standard mathematical formulae;  
+rearrange formulae to change the subject` },
+    { code: "FA7", desc: `know the difference between an equation and an identity;  
+argue mathematically to show algebraic expressions are equivalent, and use 
+algebra to support and construct arguments` },
+    { code: "FA8", desc: `use coordinates in all four quadrants` },
+    { code: "FA9", desc: `plot graphs of linear functions` },
+    { code: "FA10", desc: `identify and interpret gradients and intercepts of linear functions graphically and 
+algebraically` },
+    { code: "FA11", desc: `recognise, sketch and interpret graphs of linear functions, quadratic functions, 
+simple cubic functions, the reciprocal function y = x 1 with x ≠ 0, exponential 
+functions y = kx for positive values of k, and the trigonometric functions (with 
+arguments in degrees): y = sin x, y = cos x and y = tan x for angles of any size` },
+    { code: "FA12", desc: `plot and interpret graphs (including reciprocal graphs, exponential graphs and 
+trigonometric graphs) and graphs of non-standard functions in real contexts, to 
+find approximate solutions to problems such as simple kinematic problems 
+involving distance, speed and acceleration` },
+    { code: "FA13", desc: `calculate or estimate gradients of graphs and areas under graphs (including 
+quadratic and other non-linear graphs), and interpret results in cases such as 
+distance-time graphs, velocity-time graphs and graphs in financial contexts` },
+    { code: "FA14", desc: `calculate the gradient of a straight-line graph` },
+    { code: "FA15", desc: `recognise and use the equation of a straight line in the form y = mx + c, including 
+finding gradients and intercepts` },
+    { code: "FA16", desc: `identify and interpret gradients and intercepts of linear functions graphically and 
+algebraically` },
+    { code: "FA17", desc: `find the equation of the line through two given points, or through one point with a 
+given gradient` },
+    { code: "FA18", desc: `recognise parallel lines and perpendicular lines` },
+    { code: "FA19", desc: `generate terms of a sequence from either a term-to-term or a position-to-term rule, 
+including arithmetic and geometric sequences` },
+    { code: "FA20", desc: `recognise arithmetic sequences and find the nth term` },
+    { code: "FA21", desc: `recognise geometric sequences and appreciate other sequences that arise` },
+  ],
+  ratio: [
+    { code: "FR1", desc: `use ratio notation, including reduction to simplest form` },
+    { code: "FR2", desc: `divide a given quantity into two parts in a given part:part or part:whole ratio;  
+express the division of a quantity into two parts as a ratio` },
+    { code: "FR3", desc: `understand that a multiplicative relationship between two quantities can be 
+represented as a ratio or a fraction` },
+    { code: "FR4", desc: `relate ratios to fractions and to linear functions` },
+    { code: "FR5", desc: `solve problems involving ratio and proportion, including:  
+– direct and inverse proportion;  
+– graphical and algebraic representations;  
+– scale factors;  
+– scale diagrams and maps` },
+    { code: "FR6", desc: `use compound units such as speed, unit pricing and density to solve problems` },
+    { code: "FR7", desc: `change freely between related standard units (e.g. time, length, area, volume/capacity, 
+mass)` },
+    { code: "FR8", desc: `understand and use compound measures such as speed, density and pressure` },
+    { code: "FR9", desc: `use algebraic methods to solve linear equations in one variable (including all forms 
+that require rearrangement)` },
+    { code: "FR10", desc: `use algebraic methods to solve linear inequalities in one variable` },
+    { code: "FR11", desc: `interpret the gradient of a straight line graph as a rate of change` },
+    { code: "FR12", desc: `interpret the gradient at a point on a curve as the instantaneous rate of change` },
+    { code: "FR13", desc: `set up, solve and interpret the answers in growth and decay problems, including 
+compound interest and work with general iterative processes` },
+    { code: "FR14", desc: `recognise and interpret graphs that illustrate direct and inverse proportion` },
+    { code: "FR15", desc: `interpret the gradient of straight-line graphs as a rate of change;  
+recognise and interpret graphs that illustrate direct and inverse proportion` },
+    { code: "FR16", desc: `set up, use and interpret the gradient of graphs in distance-time and velocity-time 
+contexts` },
+  ],
+  geometry: [
+    { code: "FG1", desc: `use conventional terms and notations: points, lines, vertices, edges, planes, parallel 
+lines, perpendicular lines, right angles, polygons, regular polygons and polygons 
+with reflection and/or rotation symmetries` },
+    { code: "FG2", desc: `use the standard conventions for labelling and referring to the sides and angles of 
+triangles; draw diagrams from written descriptions` },
+    { code: "FG3", desc: `use the basic congruence criteria for triangles (SSS, SAS, ASA, RHS)` },
+    { code: "FG4", desc: `derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum 
+in any polygon, and to derive properties of regular polygons)` },
+    { code: "FG5", desc: `derive and apply the properties and definitions of special types of quadrilaterals, 
+including square, rectangle, parallelogram, trapezium, kite and rhombus;  
+and use them to solve problems` },
+    { code: "FG6", desc: `identify properties of sides, angles and diagonals of quadrilaterals, and use them to 
+solve problems` },
+    { code: "FG7", desc: `use the standard ruler and compass constructions (perpendicular bisector of a line 
+segment, constructing a perpendicular to a given line from/at a given point, and 
+bisecting a given angle);  
+use these to construct given figures and solve loci problems` },
+    { code: "FG8", desc: `use the basic congruence criteria for triangles (SSS, SAS, ASA, RHS)` },
+    { code: "FG9", desc: `describe translations as 2D vectors` },
+    { code: "FG10", desc: `apply the properties of angles at a point, angles at a point on a straight line, vertically 
+opposite angles;  
+use the sum of angles at a point;  
+use the sum of angles on a straight line` },
+    { code: "FG11", desc: `understand and use the relationship between parallel lines and alternate and 
+corresponding angles` },
+    { code: "FG12", desc: `derive and apply formulae to calculate and solve problems involving: perimeter and 
+area of triangles, parallelograms, trapezia;  
+circles, including the area of a circle and its circumference;  
+areas of sectors of circles` },
+    { code: "FG13", desc: `calculate surface areas and volumes of spheres, pyramids, cones and composite 
+solids` },
+    { code: "FG14", desc: `calculate exactly with multiples of π` },
+    { code: "FG15", desc: `use Pythagoras’ theorem in two dimensions` },
+    { code: "FG16", desc: `know the exact values of sin θ and cos θ for θ = 0°, 30°, 45°, 60° and 90°;  
+know the exact value of tan θ for θ = 0°, 30°, 45° and 60°` },
+    { code: "FG17", desc: `use the trigonometric ratios in right-angled triangles` },
+    { code: "FG18", desc: `apply trigonometry to solve problems in two dimensions` },
+    { code: "FG19", desc: `understand and use bearings` },
+    { code: "FG20", desc: `use vector notation, including column vectors` },
+    { code: "FG21", desc: `add and subtract vectors and multiply a vector by a scalar` },
+  ],
+  probability: [
+    { code: "FP1", desc: `record, describe and analyse the frequency of outcomes of simple probability 
+experiments involving randomness, fairness, equally and unequally likely 
+outcomes, using appropriate language and the 0–1 probability scale` },
+    { code: "FP2", desc: `understand that the probabilities of all possible outcomes sum to 1` },
+    { code: "FP3", desc: `enumerate sets and combinations of sets systematically, using tables, grids, Venn 
+diagrams and tree diagrams` },
+    { code: "FP4", desc: `calculate the probability of independent and dependent combined events, including 
+using tree diagrams and other representations, and know the underlying 
+assumptions` },
+    { code: "FP5", desc: `calculate the expected frequencies of outcomes using probabilities` },
+    { code: "FP6", desc: `apply ideas of randomness, fairness and equally likely events to calculate expected 
+outcomes of multiple future events` },
+    { code: "FP7", desc: `use and apply conditional probability, including consideration of mutually exclusive 
+and independent events` },
+    { code: "FP8", desc: `recognise when to use and how to work with probabilities associated with equally 
+likely outcomes and outcomes that are not equally likely` },
+  ],
+  statistics: [
+    { code: "FS1", desc: `infer properties of populations or distributions from a sample, while knowing the 
+limitations of sampling` },
+    { code: "FS2", desc: `construct and interpret appropriate tables, charts, and diagrams, including 
+frequency tables, bar charts, pie charts, pictograms, vertical line (or bar) charts for 
+ungrouped and grouped data, and histograms for grouped continuous data` },
+    { code: "FS3", desc: `interpret, analyse and compare the distributions of data sets from univariate 
+empirical distributions through:  
+– appropriate graphical representation involving discrete, continuous and grouped 
+data, including box plots;  
+– appropriate measures of central tendency (mean, median, mode) and spread 
+(range, including consideration of outliers)` },
+    { code: "FS4", desc: `apply statistics to describe a population` },
+    { code: "FS5", desc: `use and interpret scatter graphs of bivariate data` },
+    { code: "FS6", desc: `use and interpret scatter graphs of bivariate data;  
+recognise correlation and know that it does not indicate causation;  
+draw estimated lines of best fit;  
+make predictions;  
+interpolate and extrapolate apparent trends whilst knowing the dangers of so doing` },
+  ],
+};
+
+    function renderTable(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+
+      const thCode = document.createElement("th");
+      thCode.textContent = "Code";
+      const thDesc = document.createElement("th");
+      thDesc.textContent = "Topic description";
+
+      headerRow.appendChild(thCode);
+      headerRow.appendChild(thDesc);
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      items.forEach(item => {
+        const row = document.createElement("tr");
+
+        const codeCell = document.createElement("td");
+        codeCell.className = "code";
+        codeCell.textContent = item.code;
+
+        const descCell = document.createElement("td");
+        descCell.innerHTML = item.desc.replace(/\n/g, "<br>");
+
+        row.appendChild(codeCell);
+        row.appendChild(descCell);
+        tbody.appendChild(row);
+      });
+
+      table.appendChild(tbody);
+      container.appendChild(table);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTable("number-table", topics.number);
+      renderTable("algebra-table", topics.algebra);
+      renderTable("ratio-table", topics.ratio);
+      renderTable("geometry-table", topics.geometry);
+      renderTable("probability-table", topics.probability);
+      renderTable("statistics-table", topics.statistics);
+    });
+  </script>
+</body>
+</html>
